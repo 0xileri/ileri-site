@@ -196,13 +196,13 @@ export const contacts = [
   { label: 'Instagram', value: '@0xileri', href: 'https://www.instagram.com/0xileri' },
 ]
 
-// Profile header. Counts checked on X on Nov 14, 2026 (10,683 followers, 2,494 following).
+// Profile header. Counts checked on X on Nov 27, 2026 (10,847 followers, 2,457 following).
 export const profile = {
   name: 'ileri 𖣂',
   handle: '@0xileri',
   bio: 'Growth for early AI and crypto projects. Posts on my page, KOL campaigns, community setup and AI video. Builder with a $3,000 OKX hackathon win.',
   site: 'ileri.lol',
-  followers: '10.6K+',
+  followers: '10.8K+',
   following: '2.4K',
 }
 
