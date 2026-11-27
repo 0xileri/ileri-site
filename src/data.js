@@ -27,7 +27,11 @@ export const TG_URL = 'https://t.me/oxileri'
 // open.spotify.com link here. Empty string = no toggle, no player, no iframe:
 // the site is byte-for-byte what it was before the music feature existed.
 // Use a playlist link for more than one song - one embed plays the whole list.
-export const MUSIC = 'https://open.spotify.com/track/11P6ab6Sa2LDOjhiH0kpX7' // He Is The Same - Jon Bellion
+export const MUSIC = 'https://open.spotify.com/track/11P6ab6Sa2LDOjhiH0kpX7'
+// Shown in the dock before Spotify's player is loaded. Only a label - the
+// track itself is whatever MUSIC points at.
+export const MUSIC_TITLE = 'He Is The Same'
+export const MUSIC_ARTIST = 'Jon Bellion'
 export const AI_VIDEO_URL = 'https://x.com/0xileri/status/2088141897906680180'
 
 const post = (id) => `https://x.com/0xileri/status/${id}`

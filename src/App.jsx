@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CountUp, useReveal, ReceiptsTrack } from './motion.jsx'
 import {
   X_URL, DM_URL, TG_URL, AVATAR, AVATAR_SM, BANNER, BANNER_SM, stats, services, packages, oneOff, steps,
-  featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights, MUSIC,
+  featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights, MUSIC, MUSIC_TITLE, MUSIC_ARTIST,
 } from './data.js'
 import * as I from './icons.jsx'
 import Background from './Background.jsx'
@@ -316,23 +316,103 @@ export function spotifyEmbed(url) {
   return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : null
 }
 
-// The iframe is mounted only while the dock is open, so leaving music off
-// costs nothing at all: no third-party request, no frame, no script.
+// spotify:track:ID, the form the iframe API wants.
+function spotifyUri(url) {
+  const m = String(url || '').match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/)
+  return m ? `spotify:${m[1]}:${m[2]}` : null
+}
+
+// Spotify's iframe API, loaded once and shared. A plain embed cannot be
+// started from our code: it is cross-origin, so a controller is the only
+// way to call play() ourselves.
+let spotifyApi = null
+function loadSpotifyApi() {
+  if (spotifyApi) return spotifyApi
+  spotifyApi = new Promise((resolve, reject) => {
+    window.onSpotifyIframeApiReady = resolve
+    const el = document.createElement('script')
+    el.src = 'https://open.spotify.com/embed/iframe-api/v1'
+    el.async = true
+    el.onerror = reject
+    document.head.appendChild(el)
+  }).catch(() => null)
+  return spotifyApi
+}
+
+// The player is mounted only while the dock is open, so hiding it is also how
+// you stop the sound - which is what WCAG 1.4.2 wants from audio that starts
+// on its own.
+//
+// On autoplay: no page may start audio before the visitor has interacted with
+// it. Chrome, Safari and Firefox all refuse and an embed cannot opt out. So
+// nothing Spotify-related is fetched on load at all - the dock shows a plain
+// label - and the first pointerdown, keydown or touch anywhere builds the
+// player and starts it. Chrome's activation is sticky, so creating the
+// controller after the gesture still plays, which keeps 700KB of third-party
+// payload off the page for everyone who never interacts.
 function MusicDock({ on, toggle }) {
+  const host = useRef(null)
+  const ctrl = useRef(null)
+  const [armed, setArmed] = useState(false)
+  const [fallback, setFallback] = useState(false)
+  const uri = spotifyUri(MUSIC)
   const src = spotifyEmbed(MUSIC)
+
+  // Scroll is deliberately absent: browsers do not count it as activation,
+  // so arming on it would load Spotify and then fail to play.
+  useEffect(() => {
+    if (!on || armed) return
+    const evs = ['pointerdown', 'keydown', 'touchend']
+    const go = () => setArmed(true)
+    evs.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }))
+    return () => evs.forEach((e) => window.removeEventListener(e, go))
+  }, [on, armed])
+
+  useEffect(() => {
+    if (!on || !armed || !uri) return
+    let dead = false
+    loadSpotifyApi().then((api) => {
+      if (dead) return
+      if (!api || !host.current) { setFallback(true); return }
+      api.createController(host.current, { uri, width: '100%', height: 152 }, (c) => {
+        if (dead) { try { c.destroy() } catch { /* already gone */ } return }
+        ctrl.current = c
+        try { c.play() } catch { /* the browser said no */ }
+      })
+    })
+    return () => {
+      dead = true
+      try { ctrl.current?.destroy() } catch { /* already gone */ }
+      ctrl.current = null
+    }
+  }, [on, armed, uri])
+
   if (!on || !src) return null
   return (
     <aside className="music" aria-label="Music player">
       <button className="music-hide" onClick={toggle} aria-label="Hide music"><I.Close size={16} /></button>
-      <iframe
-        title="Music player"
-        src={src}
-        width="100%"
-        height="152"
-        style={{ border: 0 }}
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-      />
+      {!armed && (
+        <button className="music-cue" onClick={() => setArmed(true)}>
+          <I.Music size={20} />
+          <span className="music-cue-text">
+            <strong>{MUSIC_TITLE}</strong>
+            <span className="dim">{MUSIC_ARTIST}</span>
+          </span>
+          <I.Play size={18} />
+        </button>
+      )}
+      {armed && !fallback && <div ref={host} className="music-host" />}
+      {armed && fallback && (
+        <iframe
+          title="Music player"
+          src={src}
+          width="100%"
+          height="152"
+          style={{ border: 0 }}
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        />
+      )}
     </aside>
   )
 }
