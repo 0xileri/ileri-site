@@ -563,3 +563,48 @@ ul { list-style: none; }
   .receipt-dot { transition: none; }
 }
 
+
+
+/* ---------- music dock ---------- */
+
+/* Fixed bottom-left on desktop, where nothing else lives: .to-top and .fab
+   both sit bottom-right. z-index 39 keeps it under them and under the mobile
+   bottom bar (40). The iframe itself is mounted by React only while the dock
+   is open, so leaving music off costs no request at all. */
+.music {
+  position: fixed; left: 16px; bottom: 16px; z-index: 39;
+  width: 320px; max-width: calc(100vw - 32px);
+  border-radius: 14px; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--border);
+  box-shadow: 0 12px 34px #00000059;
+}
+.music iframe { display: block; border: 0; }
+.music-hide {
+  position: absolute; top: 6px; right: 6px; z-index: 1;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; background: #000000a6; backdrop-filter: blur(6px);
+  transition: background .2s var(--ease);
+}
+.music-hide:hover { background: #000000d9; }
+
+.rail-music.active, .top-music.active { color: var(--amber); }
+.top-music {
+  display: none; width: 36px; height: 36px; border-radius: 50%;
+  align-items: center; justify-content: center; color: var(--text); flex: none;
+}
+.top-music:hover { background: var(--hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .music { animation: music-in .45s var(--ease-out) both; }
+  @keyframes music-in { from { opacity: 0; transform: translateY(14px); } }
+}
+
+@media (max-width: 1100px) { .rail-music span { display: none; } }
+
+/* On mobile the rail is gone, so the top-bar button is the way in, and the
+   dock clears both the 56px bottom bar and the right-hand FAB. */
+@media (max-width: 700px) {
+  .top-music { display: inline-flex; }
+  .music { left: 8px; right: 76px; bottom: 64px; width: auto; max-width: none; }
+}

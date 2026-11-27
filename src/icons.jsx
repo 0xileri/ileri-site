@@ -27,5 +27,7 @@ export const Send = (p) => <P {...p} d={['M21 3 10 14', 'm21 3-7 18-4-7-7-4 18-7
 export const Theme = (p) => <P {...p} d={['M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z']} />
 export const Play = (p) => <P {...p} fill="currentColor" d="M8 5v14l11-7L8 5Z" />
 export const Muted = (p) => <P {...p} size={16} d={['M11 5 6 9H3v6h3l5 4V5Z', 'm22 9-6 6', 'm16 9 6 6']} />
+export const Music = (p) => <P {...p} d={['M9 18V5l12-2v13', 'M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z', 'M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z']} />
+export const Close = (p) => <P {...p} d={['M18 6 6 18', 'm6 6 12 12']} />
 export const Video = (p) => <P {...p} d={['M3 6h12v12H3z', 'm15 10 6-3v10l-6-3']} />
 export const More = (p) => <P {...p} d={['M5 12h.01', 'M12 12h.01', 'M19 12h.01']} />

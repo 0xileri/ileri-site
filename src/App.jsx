@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { CountUp, useReveal, ReceiptsTrack } from './motion.jsx'
 import {
   X_URL, DM_URL, TG_URL, AVATAR, AVATAR_SM, BANNER, BANNER_SM, stats, services, packages, oneOff, steps,
-  featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights,
+  featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights, MUSIC,
 } from './data.js'
 import * as I from './icons.jsx'
 import Background from './Background.jsx'
 import XEmbed from './XEmbed.jsx'
 import { postIdFrom, mediaThumb, getPost } from './posts-lib.js'
-import { useTheme, THEME_LABELS, prefersReducedMotion, saveData } from './hooks.js'
+import { useTheme, useMusic, THEME_LABELS, prefersReducedMotion, saveData } from './hooks.js'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -306,6 +306,34 @@ function HowThread() {
         </Post>
       ))}
     </section>
+  )
+}
+
+// open.spotify.com/track/ID?si=... -> the embeddable player for it.
+// Handles the /intl-xx/ prefix Spotify adds on localised links.
+export function spotifyEmbed(url) {
+  const m = String(url || '').match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/)
+  return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : null
+}
+
+// The iframe is mounted only while the dock is open, so leaving music off
+// costs nothing at all: no third-party request, no frame, no script.
+function MusicDock({ on, toggle }) {
+  const src = spotifyEmbed(MUSIC)
+  if (!on || !src) return null
+  return (
+    <aside className="music" aria-label="Music player">
+      <button className="music-hide" onClick={toggle} aria-label="Hide music"><I.Close size={16} /></button>
+      <iframe
+        title="Music player"
+        src={src}
+        width="100%"
+        height="152"
+        style={{ border: 0 }}
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      />
+    </aside>
   )
 }
 
@@ -627,6 +655,8 @@ export default function App() {
   const [active, setActive] = useState('top')
   const [expanded, setExpanded] = useState(false)
   const themeCtl = useTheme()
+  const music = useMusic()
+  const hasMusic = !!spotifyEmbed(MUSIC)
   const [toTop, setToTop] = useState(false)
   useReveal('.feed', '.reveal')
 
@@ -679,6 +709,11 @@ export default function App() {
         <button className="rail-item rail-theme" onClick={themeCtl.cycle} aria-label={`Theme: ${THEME_LABELS[themeCtl.theme]}. Switch theme`}>
           <I.Theme size={26} /><span>{THEME_LABELS[themeCtl.theme]}</span>
         </button>
+        {hasMusic && (
+          <button className={`rail-item rail-music${music.on ? ' active' : ''}`} onClick={music.toggle} aria-pressed={music.on}>
+            <I.Music size={26} /><span>{music.on ? 'Hide music' : 'Music'}</span>
+          </button>
+        )}
         <a className="btn btn-accent rail-post" href={DM_URL} {...ext} aria-label="DM me on X"><span>DM me</span><I.Quill size={24} /></a>
         <a className="rail-me" href={X_URL} {...ext} aria-label="ileri on X">
           <Avatar size={40} />
@@ -693,6 +728,9 @@ export default function App() {
             <strong>{profile.name}</strong>
             <span className="dim">Growth for early AI and crypto projects</span>
           </div>
+          {hasMusic && (
+            <button className={`top-music${music.on ? ' active' : ''}`} onClick={music.toggle} aria-pressed={music.on} aria-label={music.on ? 'Hide music' : 'Play music'}><I.Music size={20} /></button>
+          )}
           <button className="top-theme" onClick={themeCtl.cycle} aria-label={`Theme: ${THEME_LABELS[themeCtl.theme]}. Switch theme`}><I.Theme size={20} /></button>
         </header>
 
@@ -729,6 +767,7 @@ export default function App() {
       <button className={`to-top${toTop ? ' on' : ''}`} onClick={() => go('top')} aria-label="Back to top" tabIndex={toTop ? 0 : -1}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg>
       </button>
+      <MusicDock on={music.on} toggle={music.toggle} />
       <a className={`fab${fab ? '' : ' fab-hide'}`} href={DM_URL} {...ext} aria-label="DM me on X"><I.Quill size={24} /></a>
       <nav className="bottom-bar" aria-label="Mobile">
         {NAV.map(({ id, label, Icon }) => (

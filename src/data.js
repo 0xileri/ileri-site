@@ -22,6 +22,12 @@ export const BANNER = banner // current @0xileri X banner, 1200w webp
 export const BANNER_SM = bannerSm
 export const DM_URL = 'https://x.com/messages/compose?recipient_id=1277669087158718467'
 export const TG_URL = 'https://t.me/oxileri'
+
+// The track, album or playlist behind the music toggle. Paste an
+// open.spotify.com link here. Empty string = no toggle, no player, no iframe:
+// the site is byte-for-byte what it was before the music feature existed.
+// Use a playlist link for more than one song - one embed plays the whole list.
+export const MUSIC = ''
 export const AI_VIDEO_URL = 'https://x.com/0xileri/status/2088141897906680180'
 
 const post = (id) => `https://x.com/0xileri/status/${id}`

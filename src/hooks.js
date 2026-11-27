@@ -24,3 +24,15 @@ export function useTheme() {
   const cycle = () => setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])
   return { theme, setTheme, cycle, themes: THEMES }
 }
+
+// The music dock is off until someone turns it on, and the choice sticks.
+// Reads/writes are guarded: localStorage throws in private mode.
+export function useMusic() {
+  const [on, setOn] = useState(() => {
+    try { return localStorage.getItem('music') === 'on' } catch { return false }
+  })
+  useEffect(() => {
+    try { localStorage.setItem('music', on ? 'on' : 'off') } catch { /* private mode */ }
+  }, [on])
+  return { on, toggle: () => setOn((v) => !v) }
+}
