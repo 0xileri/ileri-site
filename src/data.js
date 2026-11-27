@@ -191,6 +191,7 @@ export const contacts = [
   { label: 'X (DMs open)', value: '@0xileri', href: DM_URL, primary: true },
   { label: 'Telegram', value: '@oxileri', href: TG_URL },
   { label: 'Email', value: 'bapkingboss2@gmail.com', href: 'mailto:bapkingboss2@gmail.com' },
+  { label: 'GitHub', value: '@0xileri', href: 'https://github.com/0xileri' },
   { label: 'TikTok', value: '@0xileri', href: 'https://www.tiktok.com/@0xileri' },
   { label: 'Instagram', value: '@0xileri', href: 'https://www.instagram.com/0xileri' },
 ]
