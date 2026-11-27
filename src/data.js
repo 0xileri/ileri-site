@@ -28,7 +28,7 @@ const post = (id) => `https://x.com/0xileri/status/${id}`
 
 // Real numbers only. Followers checked on X on Nov 14, 2026 (10,683).
 export const stats = [
-  { value: '10.6K+', label: 'followers on X' },
+  { value: '10.8K+', label: 'followers on X' },
   { value: '30+', label: 'web3 projects worked with' },
   { value: '20+', label: 'ecosystems with bounty wins' },
   { value: '$3,000', label: 'OKX hackathon win' },
