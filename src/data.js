@@ -23,15 +23,24 @@ export const BANNER_SM = bannerSm
 export const DM_URL = 'https://x.com/messages/compose?recipient_id=1277669087158718467'
 export const TG_URL = 'https://t.me/oxileri'
 
-// The track, album or playlist behind the music toggle. Paste an
-// open.spotify.com link here. Empty string = no toggle, no player, no iframe:
-// the site is byte-for-byte what it was before the music feature existed.
-// Use a playlist link for more than one song - one embed plays the whole list.
-export const MUSIC = 'https://open.spotify.com/track/11P6ab6Sa2LDOjhiH0kpX7'
-// Shown in the dock before Spotify's player is loaded. Only a label - the
-// track itself is whatever MUSIC points at.
-export const MUSIC_TITLE = 'He Is The Same'
-export const MUSIC_ARTIST = 'Jon Bellion'
+// The music dock's queue. Each entry is a Spotify track id; the dock plays
+// them in order and loops. Track 1 is the one picked by hand, then Jon
+// Bellion's top 10 in Spotify's own popularity order, taken from his artist
+// page and each id checked against Spotify's oEmbed, which echoes the title
+// back. Empty list = no toggle, no player, no iframe.
+export const MUSIC = [
+  { id: '11P6ab6Sa2LDOjhiH0kpX7', title: 'He Is The Same', artist: 'Jon Bellion' },
+  { id: '0SuLAslEMFZAXf0SwY7syi', title: 'All Time Low', artist: 'Jon Bellion' },
+  { id: '3LxG9HkMMFP0MZuiw3O2rF', title: 'Good Things Fall Apart', artist: 'ILLENIUM, Jon Bellion' },
+  { id: '4VDXj2X5I2fOQRN7tiztmq', title: 'WHY', artist: 'Jon Bellion, Luke Combs' },
+  { id: '2FK1qmw8XNBqUe5CcgTVnE', title: 'Guillotine', artist: 'Jon Bellion' },
+  { id: '48LwbDH7u5UMrsY3sjfjhe', title: 'Overwhelming', artist: 'Jon Bellion' },
+  { id: '2DqhE7xzpGNsKYbptqblJg', title: 'Good Things Fall Apart vs. Sad Songs', artist: 'ILLENIUM, Said The Sky' },
+  { id: '2ZtsPR8TYbwbUjh9L7GWrC', title: 'WASH', artist: 'Jon Bellion' },
+  { id: '1zTW7xRtxmprjTUDi6bAHg', title: 'Woke The F*ck Up', artist: 'Jon Bellion' },
+  { id: '3Fy7lEei8XAAUbPFyTypae', title: 'KID AGAIN', artist: 'Jon Bellion' },
+  { id: '4FUDWkguOUVpLRAVn5C20z', title: 'Blu', artist: 'Jon Bellion' },
+]
 export const AI_VIDEO_URL = 'https://x.com/0xileri/status/2088141897906680180'
 
 const post = (id) => `https://x.com/0xileri/status/${id}`

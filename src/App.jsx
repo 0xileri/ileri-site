@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CountUp, useReveal, ReceiptsTrack } from './motion.jsx'
 import {
   X_URL, DM_URL, TG_URL, AVATAR, AVATAR_SM, BANNER, BANNER_SM, stats, services, packages, oneOff, steps,
-  featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights, MUSIC, MUSIC_TITLE, MUSIC_ARTIST,
+  featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights, MUSIC,
 } from './data.js'
 import * as I from './icons.jsx'
 import Background from './Background.jsx'
@@ -309,22 +309,9 @@ function HowThread() {
   )
 }
 
-// open.spotify.com/track/ID?si=... -> the embeddable player for it.
-// Handles the /intl-xx/ prefix Spotify adds on localised links.
-export function spotifyEmbed(url) {
-  const m = String(url || '').match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/)
-  return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : null
-}
-
-// spotify:track:ID, the form the iframe API wants.
-function spotifyUri(url) {
-  const m = String(url || '').match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/)
-  return m ? `spotify:${m[1]}:${m[2]}` : null
-}
-
 // Spotify's iframe API, loaded once and shared. A plain embed cannot be
-// started from our code: it is cross-origin, so a controller is the only
-// way to call play() ourselves.
+// started or advanced from our code: it is cross-origin, so a controller is
+// the only way to call play() and loadUri() ourselves.
 let spotifyApi = null
 function loadSpotifyApi() {
   if (spotifyApi) return spotifyApi
@@ -339,76 +326,116 @@ function loadSpotifyApi() {
   return spotifyApi
 }
 
+const QUEUE = (Array.isArray(MUSIC) ? MUSIC : []).filter((t) => t && t.id)
+
 // The player is mounted only while the dock is open, so hiding it is also how
-// you stop the sound - which is what WCAG 1.4.2 wants from audio that starts
-// on its own.
+// you stop the sound - the stop mechanism WCAG 1.4.2 asks for when audio
+// starts on its own.
 //
 // On autoplay: no page may start audio before the visitor has interacted with
 // it. Chrome, Safari and Firefox all refuse and an embed cannot opt out. So
-// nothing Spotify-related is fetched on load at all - the dock shows a plain
-// label - and the first pointerdown, keydown or touch anywhere builds the
-// player and starts it. Chrome's activation is sticky, so creating the
-// controller after the gesture still plays, which keeps 700KB of third-party
-// payload off the page for everyone who never interacts.
+// nothing Spotify-related is fetched on load - the dock shows a plain label -
+// and the first pointerdown, keydown or touch builds the player and starts
+// it. Chrome's activation is sticky, so creating the controller after the
+// gesture still plays, which keeps ~700KB of third-party payload off the page
+// for everyone who never interacts.
+//
+// Each track runs to the end of its 30s preview, then the next is loaded and
+// played; the queue wraps at the end.
 function MusicDock({ on, toggle }) {
   const host = useRef(null)
   const ctrl = useRef(null)
-  const [armed, setArmed] = useState(false)
+  const at = useRef(0)
+  const moving = useRef(false)
+  const wanted = useRef(false)
+  const going = useRef(false)
+  const [built, setBuilt] = useState(false)
   const [fallback, setFallback] = useState(false)
-  const uri = spotifyUri(MUSIC)
-  const src = spotifyEmbed(MUSIC)
+  const first = QUEUE[0]
 
-  // Scroll is deliberately absent: browsers do not count it as activation,
-  // so arming on it would load Spotify and then fail to play.
+  // Build the player once the page has gone quiet. It has to exist *before*
+  // the visitor interacts: Spotify's audio needs the transient activation
+  // window, which is a few seconds wide, so loading the API and only then
+  // calling play() loses the race whenever the network is not warm. Waiting
+  // for idle keeps it off the critical path.
   useEffect(() => {
-    if (!on || armed) return
-    const evs = ['pointerdown', 'keydown', 'touchend']
-    const go = () => setArmed(true)
-    evs.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }))
-    return () => evs.forEach((e) => window.removeEventListener(e, go))
-  }, [on, armed])
-
-  useEffect(() => {
-    if (!on || !armed || !uri) return
+    if (!on || !QUEUE.length) return
     let dead = false
-    loadSpotifyApi().then((api) => {
+    let idle = 0
+    const uri = (i) => `spotify:track:${QUEUE[i].id}`
+
+    const build = () => loadSpotifyApi().then((api) => {
       if (dead) return
       if (!api || !host.current) { setFallback(true); return }
-      api.createController(host.current, { uri, width: '100%', height: 152 }, (c) => {
+      api.createController(host.current, { uri: uri(0), width: '100%', height: 152 }, (c) => {
         if (dead) { try { c.destroy() } catch { /* already gone */ } return }
         ctrl.current = c
-        try { c.play() } catch { /* the browser said no */ }
+        setBuilt(true)
+        // If they already interacted while this was loading, start now.
+        c.addListener('ready', () => { if (wanted.current) { try { c.play() } catch { /* blocked */ } } })
+        c.addListener('playback_update', (e) => {
+          const { position, duration } = e.data || {}
+          if (position > 0) going.current = true
+          // Updates land about a second apart, so catch the end a little
+          // early. `moving` stops the next few re-triggering the same skip.
+          if (!duration || moving.current || position < duration - 1500) return
+          moving.current = true
+          at.current = (at.current + 1) % QUEUE.length
+          try { c.loadUri(uri(at.current)); c.play() } catch { /* blocked */ }
+          setTimeout(() => { moving.current = false }, 3000)
+        })
       })
     })
+
+    if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(build, { timeout: 2500 })
+    else idle = setTimeout(build, 1200)
+
     return () => {
       dead = true
+      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle); else clearTimeout(idle)
       try { ctrl.current?.destroy() } catch { /* already gone */ }
       ctrl.current = null
     }
-  }, [on, armed, uri])
+  }, [on])
 
-  if (!on || !src) return null
+  // Start on the first gesture, synchronously inside the handler - that is
+  // what keeps the activation valid. Scroll is deliberately absent: browsers
+  // do not count it as activation.
+  useEffect(() => {
+    if (!on) return
+    const evs = ['pointerdown', 'keydown', 'touchend']
+    const go = () => {
+      wanted.current = true
+      // Someone who clicks in the first second or two gets here before the
+      // player exists. Rather than lose that, keep listening and try again on
+      // their next interaction - but stop the moment sound is actually
+      // playing, so we never restart a track they paused on purpose.
+      if (going.current) { evs.forEach((e) => window.removeEventListener(e, go)); return }
+      try { ctrl.current?.play() } catch { /* blocked */ }
+    }
+    evs.forEach((e) => window.addEventListener(e, go, { passive: true }))
+    return () => evs.forEach((e) => window.removeEventListener(e, go))
+  }, [on])
+
+  if (!on || !first) return null
   return (
     <aside className="music" aria-label="Music player">
       <button className="music-hide" onClick={toggle} aria-label="Hide music"><I.Close size={16} /></button>
-      {!armed && (
-        <button className="music-cue" onClick={() => setArmed(true)}>
+      {!built && !fallback && (
+        <div className="music-cue" aria-hidden="true">
           <I.Music size={20} />
           <span className="music-cue-text">
-            <strong>{MUSIC_TITLE}</strong>
-            <span className="dim">{MUSIC_ARTIST}</span>
+            <strong>{first.title}</strong>
+            <span className="dim">{first.artist} · {QUEUE.length} tracks</span>
           </span>
-          <I.Play size={18} />
-        </button>
+        </div>
       )}
-      {armed && !fallback && <div ref={host} className="music-host" />}
-      {armed && fallback && (
+      <div ref={host} className="music-host" hidden={!built} />
+      {fallback && (
         <iframe
           title="Music player"
-          src={src}
-          width="100%"
-          height="152"
-          style={{ border: 0 }}
+          src={`https://open.spotify.com/embed/track/${first.id}?utm_source=generator`}
+          width="100%" height="152" style={{ border: 0 }}
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
         />
@@ -736,7 +763,7 @@ export default function App() {
   const [expanded, setExpanded] = useState(false)
   const themeCtl = useTheme()
   const music = useMusic()
-  const hasMusic = !!spotifyEmbed(MUSIC)
+  const hasMusic = QUEUE.length > 0
   const [toTop, setToTop] = useState(false)
   useReveal('.feed', '.reveal')
 
