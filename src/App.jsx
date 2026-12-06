@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { CountUp, useReveal, ReceiptsTrack } from './motion.jsx'
+import { useReveal, ReceiptsTrack } from './motion.jsx'
 import {
-  X_URL, DM_URL, TG_URL, AVATAR, AVATAR_SM, BANNER, BANNER_SM, stats, services, packages, oneOff, steps,
+  X_URL, DM_URL, TG_URL, AI_EXAMPLE_VIDEO_URL, AVATAR, AVATAR_SM, BANNER, BANNER_SM, services, packages, oneOff, steps,
   featured, builds, wins, receipts, roles, contacts, profile, whoToFollow, article, videos, projects, highlights, MUSIC,
 } from './data.js'
 import * as I from './icons.jsx'
@@ -9,6 +9,8 @@ import Background from './Background.jsx'
 import XEmbed from './XEmbed.jsx'
 import { postIdFrom, mediaThumb, getPost } from './posts-lib.js'
 import { useTheme, useMusic, THEME_LABELS, prefersReducedMotion, saveData } from './hooks.js'
+import { pathFromTab, tabFromPath, updatePageMeta } from './routes.js'
+import { recentArticles, faqEntries } from './seo-content.js'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -32,6 +34,7 @@ const NAV = [
 const HIDDEN = ['services', 'how', 'shipped', 'more-videos']
 const TABS = [
   { id: 'posts', label: 'Posts' },
+  { id: 'ai-content', label: 'AI content' },
   { id: 'packages', label: 'Packages' },
   { id: 'proof', label: 'Proof' },
   { id: 'media', label: 'Media' },
@@ -158,21 +161,116 @@ function Post({ children, id, pinned, label, time, thread, threadEnd, compact, c
   )
 }
 
-function Pinned({ go }) {
+function Pinned() {
   return (
     <Post id="offer" pinned>
-      <p>I help early AI and crypto projects grow on X.</p>
-      <p>Posts on my page, KOL pushes through creators I manage, a community set up the right way, and AI videos for your launch.</p>
-      <p>I build too, with hackathon wins and shipped projects of my own, so I get what you're working on. DMs open.</p>
-      <div className="card stat-card">
-        {stats.map((s) => <div key={s.label}><CountUp value={s.value} /><span>{s.label}</span></div>)}
-      </div>
+      <p>I'm an AI content creator on X with 11K followers.</p>
+      <p>I make AI and tech clips, tool breakdowns, explainers, news reactions and threads. I also run content campaigns that put AI projects and startups in front of an audience on X.</p>
+      <p>For AI startup founders and marketing leads who need clear content for a product, launch or campaign.</p>
       <div className="btn-row">
-        <a className="btn btn-accent" href={DM_URL} {...ext}>DM me</a>
+        <a className="btn btn-accent" href="/ai-content">AI content for startups</a>
+        <a className="btn btn-outline" href={X_URL} {...ext}>Follow on X</a>
         <a className="btn btn-outline" href={TG_URL} {...ext}><I.Send size={16} /> Telegram</a>
-        <button className="btn btn-outline" onClick={() => go('packages', 'packages')}>See packages</button>
       </div>
     </Post>
+  )
+}
+
+function RecentArticles() {
+  return (
+    <section id="recent-articles" aria-label="Recent articles">
+      <Post label="Recent articles">
+        <h2 className="post-title">Recent articles</h2>
+        <div className="recent-articles">
+          {recentArticles.map((article) => {
+            const [year, month, day] = article.date.split('-').map(Number)
+            const displayDate = new Intl.DateTimeFormat('en-US', {
+              month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+            }).format(Date.UTC(year, month - 1, day))
+            return (
+              <div className="recent-article" key={article.url}>
+                <h3><a className="inline-link" href={article.url} {...ext}>{article.title} <I.Ext /></a></h3>
+                <p>{article.description}</p>
+                <time className="dim" dateTime={article.date}>{displayDate}</time>
+              </div>
+            )
+          })}
+        </div>
+      </Post>
+    </section>
+  )
+}
+
+function AIContentDetails() {
+  return (
+    <section id="ai-content-details" aria-label="AI content service">
+      <Post label="What I do">
+        <h2 className="post-title">What I do</h2>
+        <p>I make AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads for X.</p>
+        <p>I also plan and run content campaigns that put AI projects and startups in front of an audience on X.</p>
+      </Post>
+      <Post label="Who it's for">
+        <h2 className="post-title">Who it's for</h2>
+        <p>AI startup founders and marketing leads who want to explain a product clearly, support a launch or reach people who follow AI on X.</p>
+      </Post>
+      <Post label="How it works">
+        <h2 className="post-title">How it works</h2>
+        <p>Tell me what you're building, who you want to reach, your timing and your budget. We agree on the format and scope first. I make the content or coordinate the campaign, then share links to the published work.</p>
+      </Post>
+      <Post label="What you get">
+        <h2 className="post-title">What you get</h2>
+        <p>A plan for the project, finished clips or posts in my own voice, and campaign coordination when that's part of the brief.</p>
+        <p>Packages are shaped around the project's budget.</p>
+        <a className="inline-link" href={AI_EXAMPLE_VIDEO_URL} {...ext}>Watch an example video on X <I.Ext /></a>
+      </Post>
+    </section>
+  )
+}
+
+function AIContentServicePage() {
+  return (
+    <>
+      <Post label="AI content for startups">
+        <h2 className="post-title">AI content for projects that want to reach people on X.</h2>
+        <p>I'm ileri (@0xileri), an AI content creator on X with 11K followers. I make clips, tool breakdowns, explainers, news reactions and threads, and run content campaigns for AI projects and startups.</p>
+        <a className="inline-link" href={AI_EXAMPLE_VIDEO_URL} {...ext}>Watch an example video on X <I.Ext /></a>
+      </Post>
+      <AIContentDetails />
+      <Post label="Start a conversation">
+        <p>Tell me what you're building and what you want the content to do. We'll work out a scope that fits the project and its budget.</p>
+        <div className="btn-row">
+          <a className="btn btn-accent" href={X_URL} {...ext}>Message me on X</a>
+          <a className="btn btn-outline" href={TG_URL} {...ext}><I.Send size={16} /> Telegram</a>
+        </div>
+      </Post>
+      <RecentArticles />
+    </>
+  )
+}
+
+function FAQPage() {
+  return (
+    <>
+      <Post label="Frequently asked questions">
+        <h1 className="post-title">AI content for startups on X: FAQ</h1>
+        <p>Answers about working with ileri (@0xileri) on AI content and campaigns for X.</p>
+      </Post>
+      <section aria-label="Frequently asked questions">
+        {faqEntries.map(({ question, answer }) => (
+          <Post key={question}>
+            <h2 className="post-title">{question}</h2>
+            <p>{answer}</p>
+          </Post>
+        ))}
+      </section>
+      <Post label="Get in touch">
+        <p>Have a project in mind? Share what you're building, your timing and budget.</p>
+        <div className="btn-row">
+          <a className="btn btn-accent" href={X_URL} {...ext}>Message me on X</a>
+          <a className="btn btn-outline" href={TG_URL} {...ext}><I.Send size={16} /> Telegram</a>
+        </div>
+      </Post>
+    </>
   )
 }
 
@@ -267,7 +365,7 @@ function PackagesBlock() {
   return (
     <section id="packages" aria-label="Packages">
       <Post label="Packages">
-        <p>Monthly packages. DM me for pricing. Which one fits your project?</p>
+        <p>Packages are shaped around your project's budget. Which scope fits what you're building?</p>
         <Poll />
       </Post>
       {packages.map((p) => (
@@ -275,7 +373,7 @@ function PackagesBlock() {
           <div className={`card plan${p.featured ? ' plan-featured' : ''}`}>
             <div className="plan-top">
               <span className="plan-name">{p.name}</span>
-              <span className="plan-price">Monthly · DM for pricing</span>
+              <span className="plan-price">Shaped around your project's budget</span>
             </div>
             <ul className="checks">{p.items.map((it) => <li key={it}><I.Check /> {it}</li>)}</ul>
             <a className={`btn ${p.featured ? 'btn-accent' : 'btn-outline'} btn-block`} href={DM_URL} {...ext}>Ask about {p.name}</a>
@@ -285,9 +383,8 @@ function PackagesBlock() {
       <Post>
         <p>Just need a single post or a video? That works too.</p>
         <div className="card table">
-          {oneOff.map((o) => <div key={o.item}><span>{o.item}</span><strong>DM for a quote</strong></div>)}
+          {oneOff.map((o) => <div key={o.item}><span>{o.item}</span><strong>Ask about scope</strong></div>)}
         </div>
-        <p className="note">Very early team? I'm open to part cash, part tokens.</p>
       </Post>
     </section>
   )
@@ -488,7 +585,7 @@ function HighlightsBlock() {
 }
 
 function ProofBlock({ full }) {
-  const [more, setMore] = useState(false)
+  const [more, setMore] = useState(full)
   const extraReceipts = receipts.filter((r) => !featured.some((f) => f.name === r.name))
   const rest = wins.filter((w) => !receipts.some((r) => r.name === w.name) && !featured.some((f) => f.name === w.name || w.name.startsWith(f.name)))
   return (
@@ -555,7 +652,7 @@ function ShippedBlock() {
 }
 
 /* X style compose box. No backend: it opens a prefilled X DM, or copies the text and opens Telegram. */
-const IDEAS = ['Launch campaign', 'KOL push', 'AI launch video', 'Community setup']
+const IDEAS = ['AI tool breakdown', 'Explainer video', 'AI news reaction', 'X content campaign']
 function Compose() {
   const [text, setText] = useState('')
   const [note, setNote] = useState('')
@@ -589,7 +686,7 @@ function ContactBlock() {
   return (
     <section id="contact" aria-label="Contact">
       <Post label="Contact">
-        <p>Got something early? Tell me what you're building and what you need. I'll tell you straight if I can help.</p>
+        <p>Building an AI product? Tell me what you're launching and who you want to reach on X. I'll tell you straight if I can help.</p>
       </Post>
       <Compose />
       <div className="contacts-wrap">
@@ -660,7 +757,7 @@ function ProfileHeader({ tab, setTab }) {
             <a className="btn btn-accent" href={DM_URL} {...ext}>DM me</a>
           </div>
         </div>
-        <h1>{profile.name}</h1>
+        <h1>AI content creator on X</h1>
         <p className="dim">{profile.handle}</p>
         <p className="bio">{profile.bio}</p>
         <p className="meta dim">
@@ -755,8 +852,8 @@ function Sidebar({ go, themeCtl }) {
   )
 }
 
-export default function App() {
-  const [tab, setTab] = useState('posts')
+export default function App({ initialTab = 'posts' }) {
+  const [tab, setTab] = useState(initialTab)
   const [scrolled, setScrolled] = useState(false)
   const [fab, setFab] = useState(false)
   const [active, setActive] = useState('top')
@@ -766,6 +863,16 @@ export default function App() {
   const hasMusic = QUEUE.length > 0
   const [toTop, setToTop] = useState(false)
   useReveal('.feed', '.reveal')
+
+  useEffect(() => {
+    updatePageMeta(tab)
+  }, [tab])
+
+  useEffect(() => {
+    const onPopState = () => setTab(tabFromPath(window.location.pathname))
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   useEffect(() => {
     let last = window.scrollY
@@ -787,6 +894,7 @@ export default function App() {
 
   const go = (id, nextTab = 'posts') => {
     if (nextTab === 'posts' && HIDDEN.includes(id)) setExpanded(true)
+    if (pathFromTab(nextTab) !== window.location.pathname) history.pushState({}, '', pathFromTab(nextTab))
     setTab(nextTab)
     setActive(id)
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -795,6 +903,7 @@ export default function App() {
     }))
   }
   const changeTab = (t) => {
+    if (pathFromTab(t) !== window.location.pathname) history.pushState({}, '', pathFromTab(t))
     setTab(t)
     const el = document.querySelector('.tabs')
     if (el && window.scrollY > el.offsetTop) window.scrollTo({ top: el.offsetTop - 53 })
@@ -833,7 +942,7 @@ export default function App() {
           <a href="#top" className="mobile-avatar" aria-label="Back to top" onClick={(e) => { e.preventDefault(); go('top') }}><Avatar size={32} /></a>
           <div>
             <strong>{profile.name}</strong>
-            <span className="dim">Growth for early AI and crypto projects</span>
+            <span className="dim">AI clips, explainers and campaigns</span>
           </div>
           {hasMusic && (
             <button className={`top-music${music.on ? ' active' : ''}`} onClick={music.toggle} aria-pressed={music.on} aria-label={music.on ? 'Hide music' : 'Play music'}><I.Music size={20} /></button>
@@ -845,7 +954,9 @@ export default function App() {
 
         <div className="feed" id="feed-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={-1}>
           {tab === 'posts' && <>
-            <Pinned go={go} />
+            <Pinned />
+            <AIContentDetails />
+            <RecentArticles />
             <VideoPost v={lead} />
             <HighlightsBlock />
             <ProofBlock />
@@ -863,6 +974,8 @@ export default function App() {
             )}
             <ContactBlock />
           </>}
+          {tab === 'ai-content' && <AIContentServicePage />}
+          {tab === 'faq' && <FAQPage />}
           {tab === 'packages' && <><PackagesBlock /><ServicesThread /><HowThread /><ContactBlock /></>}
           {tab === 'proof' && <><ProofBlock full /><ShippedBlock /><ContactBlock /></>}
           {tab === 'media' && <>{videos.map((v) => <VideoPost key={v.id} v={v} />)}<ArticlePost /><MediaGrid /></>}

@@ -14,6 +14,7 @@ import logoHiggsfield from './assets/logos/higgsfield_ai.webp'
 import logoKite from './assets/logos/gokiteai.webp'
 import logoWiener from './assets/logos/wienerlabs.webp'
 import logoAltura from './assets/logos/altura.webp'
+export { recentArticles, faqEntries } from './seo-content.js'
 
 export const X_URL = 'https://x.com/0xileri'
 export const AVATAR = avatar
@@ -42,16 +43,8 @@ export const MUSIC = [
   { id: '4FUDWkguOUVpLRAVn5C20z', title: 'Blu', artist: 'Jon Bellion' },
 ]
 export const AI_VIDEO_URL = 'https://x.com/0xileri/status/2088141897906680180'
-
+export const AI_EXAMPLE_VIDEO_URL = 'https://x.com/0xileri/status/2128384868874862685'
 const post = (id) => `https://x.com/0xileri/status/${id}`
-
-// Real numbers only. Followers checked on X on Nov 14, 2026 (10,683).
-export const stats = [
-  { value: '10.8K+', label: 'followers on X' },
-  { value: '30+', label: 'web3 projects worked with' },
-  { value: '20+', label: 'ecosystems with bounty wins' },
-  { value: '$3,000', label: 'OKX hackathon win' },
-]
 
 export const ecosystems = [
   'OKX', 'LaunchMyNFT', 'Bungee', 'PerleLabs', 'Melee Market', 'Dzap', 'Altura',
@@ -219,9 +212,9 @@ export const contacts = [
 export const profile = {
   name: 'ileri 𖣂',
   handle: '@0xileri',
-  bio: 'Growth for early AI and crypto projects. Posts on my page, KOL campaigns, community setup and AI video. Builder with a $3,000 OKX hackathon win.',
+  bio: 'AI content creator on X. Clips, tool breakdowns, explainers, news reactions, threads and content campaigns for AI projects.',
   site: 'ileri.lol',
-  followers: '10.8K+',
+  followers: '11K',
   following: '2.4K',
 }
 

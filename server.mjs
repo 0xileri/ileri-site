@@ -20,7 +20,6 @@ const config = {
   cleanUrls: false,
   directoryListing: false,
   etag: true,
-  rewrites: [{ source: '**', destination: '/index.html' }],
   headers: [
     { source: '**', headers: [
       { key: 'Cache-Control', value: 'public, max-age=3600' },
@@ -31,7 +30,18 @@ const config = {
     { source: 'fonts/**', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
     { source: '{video,bg,posts}/**', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     { source: 'index.html', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+    { source: '**/*.html', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
   ],
+}
+
+const ROUTE_FILES = {
+  '/': '/index.html',
+  '/posts': '/index.html',
+  '/packages': '/packages/index.html',
+  '/proof': '/proof/index.html',
+  '/media': '/media/index.html',
+  '/ai-content': '/ai-content/index.html',
+  '/faq': '/faq/index.html',
 }
 
 const server = http.createServer((req, res) => {
@@ -40,13 +50,19 @@ const server = http.createServer((req, res) => {
     res.writeHead(301, { Location: `https://${CANONICAL}${req.url}`, 'Cache-Control': 'public, max-age=86400' })
     return res.end()
   }
-  const pathname = decodeURIComponent((req.url || '/').split('?')[0])
-  if (path.extname(pathname)) {
+  const [rawPath, query] = (req.url || '/').split('?')
+  const pathname = decodeURIComponent(rawPath)
+  const route = pathname.replace(/\/+$/, '') || '/'
+  if (ROUTE_FILES[route]) {
+    req.url = `${ROUTE_FILES[route]}${query ? `?${query}` : ''}`
+  } else if (path.extname(pathname)) {
     const file = path.join(root, path.normalize(pathname).replace(/^(\.\.[/\\])+/, ''))
     if (!file.startsWith(root) || !fs.existsSync(file)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
       return res.end('Not found')
     }
+  } else {
+    req.url = `/index.html${query ? `?${query}` : ''}`
   }
   compress(req, res, () => handler(req, res, config))
 })

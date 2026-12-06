@@ -1,0 +1,99 @@
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { PAGE_META, pathFromTab } from '../src/routes.js'
+import { faqEntries, recentArticles } from '../src/seo-content.js'
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const dist = path.join(root, 'dist')
+const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8')
+const serverEntry = pathToFileURL(path.join(root, '.prerender', 'entry-server.js')).href
+const { render } = await import(serverEntry)
+
+const pages = [
+  { tab: 'posts', route: '' },
+  { tab: 'packages', route: 'packages' },
+  { tab: 'proof', route: 'proof' },
+  { tab: 'media', route: 'media' },
+  { tab: 'ai-content', route: 'ai-content' },
+  { tab: 'faq', route: 'faq' },
+]
+
+const person = {
+  '@type': 'Person',
+  '@id': 'https://ileri.lol/#ileri',
+  name: 'ileri',
+  alternateName: '@0xileri',
+  url: 'https://ileri.lol/',
+  sameAs: ['https://x.com/0xileri'],
+  jobTitle: 'AI content creator',
+  description: 'AI content creator on X. Makes AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads, and runs content campaigns for AI projects and startups.',
+}
+
+const professionalService = {
+  '@type': 'ProfessionalService',
+  '@id': 'https://ileri.lol/ai-content#service',
+  name: 'AI content by ileri',
+  url: 'https://ileri.lol/ai-content',
+  description: 'AI and tech clips, tool breakdowns, explainers, news reactions, threads and content campaigns for AI projects and startups on X. Packages are shaped around the project budget.',
+  provider: { '@id': person['@id'] },
+  serviceType: ['AI content creation', 'X content campaigns'],
+}
+
+const articleSchemas = recentArticles.map((article) => ({
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.date,
+  author: { '@id': person['@id'] },
+  publisher: { '@id': person['@id'] },
+  mainEntityOfPage: article.url,
+}))
+
+function schemasFor(tab) {
+  if (tab === 'faq') return [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  }]
+
+  if (tab === 'posts') return [{
+    '@context': 'https://schema.org',
+    '@graph': [person, professionalService, ...articleSchemas],
+  }]
+
+  if (tab === 'ai-content') return [{
+    '@context': 'https://schema.org',
+    '@graph': [person, professionalService],
+  }]
+
+  return []
+}
+
+for (const { tab, route } of pages) {
+  const canonical = `https://ileri.lol${pathFromTab(tab)}`
+  const meta = PAGE_META[tab]
+  let html = template.replace('<div id="root"></div>', `<div id="root">${render(tab)}</div>`)
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
+  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${meta.description}" />`)
+  html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`)
+  html = html.replace(/(<meta property="og:url" content=")[^"]*("\s*\/?>)/, `$1${canonical}$2`)
+  html = html.replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, `$1${meta.title}$2`)
+  html = html.replace(/(<meta\s+property="og:description"\s+content=")[^"]*("\s*\/?>)/, `$1${meta.description}$2`)
+  html = html.replace(/(<meta name="twitter:title" content=")[^"]*("\s*\/?>)/, `$1${meta.title}$2`)
+  html = html.replace(/(<meta name="twitter:description" content=")[^"]*("\s*\/?>)/, `$1${meta.description}$2`)
+  const jsonLd = schemasFor(tab)
+    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`)
+    .join('\n    ')
+  if (jsonLd) html = html.replace('</head>', `    ${jsonLd}\n  </head>`)
+  const output = route ? path.join(dist, route, 'index.html') : path.join(dist, 'index.html')
+  await fs.mkdir(path.dirname(output), { recursive: true })
+  await fs.writeFile(output, html)
+  console.log(`Prerendered /${route ? `${route}/` : ''}`)
+}
+
+await fs.rm(path.join(root, '.prerender'), { recursive: true, force: true })

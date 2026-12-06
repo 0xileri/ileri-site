@@ -33,9 +33,7 @@ export function pickVideo() {
 
 function BgVideo({ onShow, onPlaying }) {
   const ref = useRef(null)
-  const pickedRef = useRef(null)
-  if (pickedRef.current === null) pickedRef.current = pickVideo()
-  const picked = pickedRef.current
+  const [picked, setPicked] = useState(null)
   const [src, setSrc] = useState(null)
   const shown = useRef(false)
   const played = useRef(false)
@@ -50,6 +48,10 @@ function BgVideo({ onShow, onPlaying }) {
     played.current = true
     onPlaying()
   }
+
+  useEffect(() => {
+    setPicked(pickVideo())
+  }, [])
 
   useEffect(() => {
     if (!picked) return
@@ -110,7 +112,7 @@ function BgVideo({ onShow, onPlaying }) {
 export default function Background() {
   const ref = useRef(null)
   const stopRef = useRef(() => {})
-  const [hasVideo, setHasVideo] = useState(() => !!pickVideo())
+  const [hasVideo, setHasVideo] = useState(false)
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {

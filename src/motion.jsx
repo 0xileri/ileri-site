@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from './hooks.js'
 
 const EASE_OUT = (t) => 1 - Math.pow(1 - t, 3)
@@ -31,7 +31,7 @@ export function CountUp({ value }) {
   const ref = useRef(null)
   const [text, setText] = useState(value)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (prefersReducedMotion()) {
       setText(value)
       return
