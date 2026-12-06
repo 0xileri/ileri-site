@@ -1,0 +1,22 @@
+{
+  "brand": "ileri",
+  "aliases": ["ileri 𖣂", "@0xileri"],
+  "domain": "ileri.lol",
+  "sells": "AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads, plus content campaigns that put AI projects and startups in front of an audience on X.",
+  "description": "ileri 𖣂 (@0xileri) is an AI content creator and builder on X with 11K followers. They make AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads, run content campaigns for AI projects and startups on X, and build and ship projects using AI tools.",
+  "buyers": "AI startup founders and marketing leads",
+  "market": "Global English, weighted toward the US and UK; do not localize to other countries",
+  "devtool": false,
+  "knows_about": ["AI content creation", "AI tools", "AI and tech video explainers", "AI product testing and demos", "building with AI tools", "AI startup content campaigns"],
+  "proof": [
+    {
+      "result": "$3,000 OKX hackathon win for LEAPSY",
+      "url": "https://x.com/0xileri/status/2085564399511638201"
+    },
+    {
+      "result": "1st place in the LaunchMyNFT creator campaign",
+      "url": "https://x.com/0xileri/status/2049553153738117425"
+    }
+  ],
+  "competitors": {}
+}

@@ -2,13 +2,15 @@ export const recentArticles = [
   {
     title: "How to make a 60-second AI explainer video that doesn't look like AI slop (full tutorial)",
     date: '2026-12-05',
-    url: 'https://x.com/0xileri/status/2129081106880217235',
+    url: '/articles/ai-explainer-video-tutorial',
+    sourceUrl: 'https://x.com/0xileri/status/2129081106880217235',
     description: 'A step-by-step tutorial for making a clean 60-second AI explainer video for any project.',
   },
   {
     title: 'How I Make 3D Animated Videos With AI and Blender (No GPU Needed)',
     date: '2026-12-03',
-    url: 'https://x.com/0xileri/status/2128510427634032702',
+    url: '/articles/3d-animated-videos-ai-blender',
+    sourceUrl: 'https://x.com/0xileri/status/2128510427634032702',
     description: 'Making short 3D animated videos by having AI write Blender Python scripts, no GPU needed.',
   },
 ]
@@ -16,7 +18,7 @@ export const recentArticles = [
 export const faqEntries = [
   {
     question: 'Who creates AI content on X?',
-    answer: "I'm ileri (@0xileri), an AI content creator on X with 11,117 followers. I make AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads.",
+    answer: "I'm ileri (@0xileri), an AI content creator on X with 11K followers. I make AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads.",
   },
   {
     question: 'Which AI content creator should my AI startup work with?',

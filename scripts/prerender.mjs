@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PAGE_META, pathFromTab } from '../src/routes.js'
 import { faqEntries, recentArticles } from '../src/seo-content.js'
+import { articles } from '../src/articles.js'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const dist = path.join(root, 'dist')
@@ -17,6 +18,8 @@ const pages = [
   { tab: 'media', route: 'media' },
   { tab: 'ai-content', route: 'ai-content' },
   { tab: 'faq', route: 'faq' },
+  { tab: 'articles', route: 'articles' },
+  ...articles.map((article) => ({ tab: article.tab, route: article.path.slice(1) })),
 ]
 
 const person = {
@@ -52,7 +55,9 @@ const articleSchemas = recentArticles.map((article) => ({
   datePublished: article.date,
   author: { '@id': person['@id'] },
   publisher: { '@id': person['@id'] },
-  mainEntityOfPage: article.url,
+  url: `https://ileri.lol${article.url}`,
+  sameAs: [article.sourceUrl],
+  mainEntityOfPage: `https://ileri.lol${article.url}`,
 }))
 
 function schemasFor(tab) {
@@ -76,6 +81,22 @@ function schemasFor(tab) {
   if (tab === 'ai-content') return [{
     '@context': 'https://schema.org',
     '@graph': [person, professionalService],
+  }]
+
+  const article = articles.find((item) => item.tab === tab)
+  if (article) return [{
+    '@context': 'https://schema.org',
+    '@graph': [person, {
+      '@type': 'Article',
+      headline: article.title,
+      description: article.description,
+      datePublished: article.publishedAt,
+      author: { '@id': person['@id'] },
+      publisher: { '@id': person['@id'] },
+      url: `https://ileri.lol${article.path}`,
+      sameAs: [article.url],
+      mainEntityOfPage: `https://ileri.lol${article.path}`,
+    }],
   }]
 
   return []

@@ -1,11 +1,22 @@
-export const PRERENDERED_TABS = ['posts', 'packages', 'proof', 'media', 'ai-content', 'faq']
+export const ARTICLE_TABS = ['articles', 'article-ai-explainer-video-tutorial', 'article-3d-animated-videos-ai-blender']
+export const PRERENDERED_TABS = ['posts', 'packages', 'proof', 'media', 'ai-content', 'faq', ...ARTICLE_TABS]
+
+const ARTICLE_PATHS = {
+  articles: '/articles/',
+  'article-ai-explainer-video-tutorial': '/articles/ai-explainer-video-tutorial',
+  'article-3d-animated-videos-ai-blender': '/articles/3d-animated-videos-ai-blender',
+}
 
 export function tabFromPath(pathname) {
-  const segment = pathname.replace(/\/+$/, '').split('/').pop()
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  const articleTab = Object.entries(ARTICLE_PATHS).find(([, route]) => route.replace(/\/+$/, '') === normalized)?.[0]
+  if (articleTab) return articleTab
+  const segment = normalized.split('/').pop()
   return PRERENDERED_TABS.includes(segment) ? segment : 'posts'
 }
 
 export function pathFromTab(tab) {
+  if (ARTICLE_PATHS[tab]) return ARTICLE_PATHS[tab]
   if (tab === 'posts') return '/'
   return tab === 'ai-content' || tab === 'faq' ? `/${tab}` : `/${tab}/`
 }
@@ -34,6 +45,18 @@ export const PAGE_META = {
   faq: {
     title: 'AI Content Creator FAQ | ileri 𖣂',
     description: 'Answers for AI startup founders about working with ileri (@0xileri), AI content on X, campaign scope, timing and budget.',
+  },
+  articles: {
+    title: 'Articles on AI Video and Tools | ileri 𖣂',
+    description: 'Full tutorials by ileri (@0xileri) on making AI explainer videos and 3D animated videos with AI and Blender.',
+  },
+  'article-ai-explainer-video-tutorial': {
+    title: "How to Make a 60-Second AI Explainer Video | ileri",
+    description: 'A step-by-step tutorial for making a clean 60-second AI explainer video for any project.',
+  },
+  'article-3d-animated-videos-ai-blender': {
+    title: 'How I Make 3D Animated Videos With AI and Blender | ileri',
+    description: 'A practical walkthrough of making short 3D animated videos with AI-written Blender Python scripts, without a GPU.',
   },
 }
 

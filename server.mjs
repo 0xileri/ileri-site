@@ -42,6 +42,9 @@ const ROUTE_FILES = {
   '/media': '/media/index.html',
   '/ai-content': '/ai-content/index.html',
   '/faq': '/faq/index.html',
+  '/articles': '/articles/index.html',
+  '/articles/ai-explainer-video-tutorial': '/articles/ai-explainer-video-tutorial/index.html',
+  '/articles/3d-animated-videos-ai-blender': '/articles/3d-animated-videos-ai-blender/index.html',
 }
 
 const server = http.createServer((req, res) => {

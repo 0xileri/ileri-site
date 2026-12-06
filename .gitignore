@@ -5,3 +5,5 @@ old
 audit
 after
 after2
+tools/openaeo/
+src/articles.generated.js

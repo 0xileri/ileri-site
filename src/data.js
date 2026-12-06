@@ -54,14 +54,14 @@ export const ecosystems = [
 export const services = [
   {
     n: '01',
-    title: 'Content and exposure',
-    body: 'Posts and quote posts about your project on my page, written in my own voice for a crowd that already follows AI and crypto. I also engage with your posts every day so they keep getting pushed.',
+    title: 'AI content and exposure',
+    body: 'AI explainers, tool breakdowns, clips and posts about your product, written in my own voice for people who follow AI on X.',
     tags: ['Posts', 'Quote posts', 'Daily engagement'],
   },
   {
     n: '02',
-    title: 'KOL campaigns',
-    body: 'I manage a group of creators. I pick the ones that fit your project, brief them, keep the posts on schedule and send you every link after.',
+    title: 'Creator campaigns',
+    body: 'I coordinate creators who fit your project, brief them, keep posts on schedule and share the links with you.',
     tags: ['Creator picks', 'Briefs', 'Tracking'],
   },
   {
@@ -90,11 +90,11 @@ export const packages = [
     ],
   },
   {
-    name: 'Growth',
+    name: 'Campaign',
     featured: true,
     items: [
-      '8 posts + 8 quotes',
-      'KOL push with 5 creators from my network',
+      '8 posts and 8 quote posts',
+      'Creator campaign coordination',
       'Community growth campaigns (quests, giveaways, engagement drives)',
       'Weekly report',
     ],
@@ -102,8 +102,8 @@ export const packages = [
   {
     name: 'Launch',
     items: [
-      'Everything in Growth',
-      'Bigger KOL campaign with 10-15 creators',
+      'Everything in Campaign',
+      'Expanded creator campaign',
       'A 1-minute AI launch video or trailer',
       'Launch week planning and coordination',
     ],
@@ -114,7 +114,7 @@ export const oneOff = [
   { item: 'Post on my page' },
   { item: 'Quote post' },
   { item: '1-minute AI video' },
-  { item: 'KOL campaign' },
+  { item: 'Creator campaign' },
 ]
 
 export const steps = [
@@ -202,10 +202,6 @@ export const roles = [
 export const contacts = [
   { label: 'X (DMs open)', value: '@0xileri', href: DM_URL, primary: true },
   { label: 'Telegram', value: '@oxileri', href: TG_URL },
-  { label: 'Email', value: 'bapkingboss2@gmail.com', href: 'mailto:bapkingboss2@gmail.com' },
-  { label: 'GitHub', value: '@0xileri', href: 'https://github.com/0xileri' },
-  { label: 'TikTok', value: '@0xileri', href: 'https://www.tiktok.com/@0xileri' },
-  { label: 'Instagram', value: '@0xileri', href: 'https://www.instagram.com/0xileri' },
 ]
 
 // Public X profile counts checked on Dec 6, 2026.

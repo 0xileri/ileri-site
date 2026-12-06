@@ -1,6 +1,6 @@
 # ileri 𖣂
 
-ileri 𖣂 (@0xileri) is an AI content creator on X with 11,117 followers.
+ileri 𖣂 (@0xileri) is an AI content creator on X with 11K followers.
 
 ## What I do
 
@@ -16,8 +16,9 @@ I'm also a builder. I've built and shipped projects through several hackathons a
 - [Packages](https://ileri.lol/packages/)
 - [Proof](https://ileri.lol/proof/)
 - [Media](https://ileri.lol/media/)
+- [Articles](https://ileri.lol/articles/)
 
 ## Articles
 
-- [How to make a 60-second AI explainer video that doesn't look like AI slop (full tutorial)](https://x.com/0xileri/status/2129081106880217235) — Dec 5, 2026. A step-by-step tutorial for making a clean 60-second AI explainer video for any project.
-- [How I Make 3D Animated Videos With AI and Blender (No GPU Needed)](https://x.com/0xileri/status/2128510427634032702) — Dec 3, 2026. Making short 3D animated videos by having AI write Blender Python scripts, no GPU needed.
+- [How to make a 60-second AI explainer video that doesn't look like AI slop (full tutorial)](https://ileri.lol/articles/ai-explainer-video-tutorial) — Dec 5, 2026. A step-by-step tutorial for making a clean 60-second AI explainer video for any project. [Original X post](https://x.com/0xileri/status/2129081106880217235).
+- [How I Make 3D Animated Videos With AI and Blender (No GPU Needed)](https://ileri.lol/articles/3d-animated-videos-ai-blender) — Dec 3, 2026. Making short 3D animated videos by having AI write Blender Python scripts, no GPU needed. [Original X post](https://x.com/0xileri/status/2128510427634032702).

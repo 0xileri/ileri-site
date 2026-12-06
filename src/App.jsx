@@ -11,6 +11,7 @@ import { postIdFrom, mediaThumb, getPost } from './posts-lib.js'
 import { useTheme, useMusic, THEME_LABELS, prefersReducedMotion, saveData } from './hooks.js'
 import { pathFromTab, tabFromPath, updatePageMeta } from './routes.js'
 import { recentArticles, faqEntries } from './seo-content.js'
+import { articles } from './articles.js'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -164,7 +165,7 @@ function Post({ children, id, pinned, label, time, thread, threadEnd, compact, c
 function Pinned() {
   return (
     <Post id="offer" pinned>
-      <p>I'm an AI content creator on X with 11,117 followers.</p>
+      <p>I'm an AI content creator on X with 11K followers.</p>
       <p>I make AI and tech clips, tool breakdowns, explainers, news reactions and threads. I also run content campaigns that put AI projects and startups in front of an audience on X.</p>
       <p>I'm also a builder. I've built and shipped projects through several hackathons, including LEAPSY's $3,000 OKX hackathon win. The Proof section also lists 1st place in the LaunchMyNFT creator campaign. I can use, test and build with AI tools, not just talk about them.</p>
       <p>For AI startup founders and marketing leads who need clear content for a product, launch or campaign.</p>
@@ -182,6 +183,7 @@ function RecentArticles() {
     <section id="recent-articles" aria-label="Recent articles">
       <Post label="Recent articles">
         <h2 className="post-title">Recent articles</h2>
+        <p><a className="inline-link" href="/articles/">Browse all articles</a></p>
         <div className="recent-articles">
           {recentArticles.map((article) => {
             const [year, month, day] = article.date.split('-').map(Number)
@@ -190,7 +192,7 @@ function RecentArticles() {
             }).format(Date.UTC(year, month - 1, day))
             return (
               <div className="recent-article" key={article.url}>
-                <h3><a className="inline-link" href={article.url} {...ext}>{article.title} <I.Ext /></a></h3>
+                <h3><a className="inline-link" href={article.url}>{article.title}</a></h3>
                 <p>{article.description}</p>
                 <time className="dim" dateTime={article.date}>{displayDate}</time>
               </div>
@@ -199,6 +201,43 @@ function RecentArticles() {
         </div>
       </Post>
     </section>
+  )
+}
+
+function ArticlesIndex() {
+  const displayDate = (value) => new Intl.DateTimeFormat('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${value}T00:00:00Z`))
+  return (
+    <Post label="Articles">
+      <h1 className="post-title">Articles</h1>
+      <div className="recent-articles">
+        {articles.map((article) => (
+          <div className="recent-article" key={article.path}>
+            <h2><a className="inline-link" href={article.path}>{article.title}</a></h2>
+            <p>{article.description}</p>
+            <time className="dim" dateTime={article.date}>{displayDate(article.date)}</time>
+          </div>
+        ))}
+      </div>
+    </Post>
+  )
+}
+
+function ArticlePage({ article }) {
+  const displayDate = new Intl.DateTimeFormat('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${article.date}T00:00:00Z`))
+  return (
+    <article className="full-article">
+      <Post label="Article">
+        <h1 className="post-title">{article.title}</h1>
+        <p>By ileri (@0xileri) · <time dateTime={article.date}>{displayDate}</time></p>
+        <p><a className="inline-link" href={article.url} {...ext}>Original post on X <I.Ext /></a></p>
+        <div className="article-copy" dangerouslySetInnerHTML={{ __html: article.html }} />
+        <p className="article-contact">Want this made for your AI product? <a className="inline-link" href="https://x.com/0xileri" {...ext}>DM me</a></p>
+      </Post>
+    </article>
   )
 }
 
@@ -233,7 +272,7 @@ function AIContentServicePage() {
     <>
       <Post label="AI content for startups">
         <h2 className="post-title">AI content for projects that want to reach people on X.</h2>
-        <p>I'm ileri (@0xileri), an AI content creator on X with 11,117 followers. I make clips, tool breakdowns, explainers, news reactions and threads, and run content campaigns for AI projects and startups.</p>
+        <p>I'm ileri (@0xileri), an AI content creator on X with 11K followers. I make clips, tool breakdowns, explainers, news reactions and threads, and run content campaigns for AI projects and startups.</p>
         <p>I'm also a builder. I've built and shipped projects through several hackathons, including LEAPSY's $3,000 OKX hackathon win. My Proof section also lists 1st place in the LaunchMyNFT creator campaign. I can use, test and build with AI tools, not just talk about them.</p>
         <a className="inline-link" href={AI_EXAMPLE_VIDEO_URL} {...ext}>Watch an example video on X <I.Ext /></a>
       </Post>
@@ -979,6 +1018,8 @@ export default function App({ initialTab = 'posts' }) {
           </>}
           {tab === 'ai-content' && <AIContentServicePage />}
           {tab === 'faq' && <FAQPage />}
+          {tab === 'articles' && <ArticlesIndex />}
+          {articles.some((article) => article.tab === tab) && <ArticlePage article={articles.find((article) => article.tab === tab)} />}
           {tab === 'packages' && <><PackagesBlock /><ServicesThread /><HowThread /><ContactBlock /></>}
           {tab === 'proof' && <><ProofBlock full /><ShippedBlock /><ContactBlock /></>}
           {tab === 'media' && <>{videos.map((v) => <VideoPost key={v.id} v={v} />)}<ArticlePost /><MediaGrid /></>}
