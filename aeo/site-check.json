@@ -3,7 +3,7 @@
   "homepage": {
     "status": 200,
     "final_url": "https://ileri.lol/",
-    "raw_html_text_chars": 12887,
+    "raw_html_text_chars": 13846,
     "schema_types": [
       "Article",
       "Award",
@@ -80,7 +80,7 @@
   "llms_txt": {
     "status": 200,
     "present": true,
-    "lines": 24
+    "lines": 31
   },
   "pricing_page": {
     "url": "https://ileri.lol/packages/",
@@ -95,10 +95,10 @@
       "https://ileri.lol/sitemap.xml"
     ],
     "fetch_errors": [],
-    "urls_counted": 9,
-    "urls_with_lastmod": 0,
-    "newest_lastmod": null,
-    "distinct_lastmod_dates": 0,
+    "urls_counted": 13,
+    "urls_with_lastmod": 13,
+    "newest_lastmod": "2026-12-06",
+    "distinct_lastmod_dates": 1,
     "note": ""
   },
   "subdomain_robots_txt": {},
@@ -106,7 +106,7 @@
     {
       "url": "https://ileri.lol/",
       "status": 200,
-      "text_chars": 12887,
+      "text_chars": 13846,
       "canonical": "https://ileri.lol/",
       "noindex": false
     },
@@ -125,10 +125,31 @@
       "noindex": false
     },
     {
+      "url": "https://ileri.lol/guides/ai-demo-to-x-clips",
+      "status": 200,
+      "text_chars": 6644,
+      "canonical": "https://ileri.lol/guides/ai-demo-to-x-clips",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/compare/ai-content-tools-vs-creator",
+      "status": 200,
+      "text_chars": 6091,
+      "canonical": "https://ileri.lol/compare/ai-content-tools-vs-creator",
+      "noindex": false
+    },
+    {
       "url": "https://ileri.lol/articles/ai-explainer-video-tutorial",
       "status": 200,
       "text_chars": 8009,
       "canonical": "https://ileri.lol/articles/ai-explainer-video-tutorial",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/guides/ai-tool-breakdowns",
+      "status": 200,
+      "text_chars": 6324,
+      "canonical": "https://ileri.lol/guides/ai-tool-breakdowns",
       "noindex": false
     },
     {
@@ -141,7 +162,7 @@
     {
       "url": "https://ileri.lol/faq",
       "status": 200,
-      "text_chars": 4758,
+      "text_chars": 5717,
       "canonical": "https://ileri.lol/faq",
       "noindex": false
     },
@@ -165,10 +186,15 @@
       "text_chars": 4470,
       "canonical": "https://ileri.lol/ai-content",
       "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/guides/brand-voice-on-x",
+      "status": 200,
+      "text_chars": 6366,
+      "canonical": "https://ileri.lol/guides/brand-voice-on-x",
+      "noindex": false
     }
   ],
-  "problems": [
-    "Sitemap has no last-modified dates."
-  ],
+  "problems": [],
   "could_not_fetch": []
 }
