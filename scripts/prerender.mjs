@@ -22,8 +22,8 @@ const pages = [
 const person = {
   '@type': 'Person',
   '@id': 'https://ileri.lol/#ileri',
-  name: 'ileri',
-  alternateName: '@0xileri',
+  name: 'ileri 𖣂',
+  alternateName: ['ileri', '@0xileri'],
   url: 'https://ileri.lol/',
   sameAs: ['https://x.com/0xileri'],
   jobTitle: 'AI content creator',

@@ -1,5 +1,5 @@
-import avatar from './assets/img/avatar-x-400.webp'
-import avatarSm from './assets/img/avatar-x-96.webp'
+import avatar from './assets/img/avatar-x-current-400.jpg'
+import avatarSm from './assets/img/avatar-x-current-48.jpg'
 import banner from './assets/img/banner-x-1200.webp'
 import bannerSm from './assets/img/banner-x-640.webp'
 import thumbShowreel from './assets/img/showreel-thumb.webp'
@@ -208,14 +208,14 @@ export const contacts = [
   { label: 'Instagram', value: '@0xileri', href: 'https://www.instagram.com/0xileri' },
 ]
 
-// Profile header. Counts checked on X on Nov 27, 2026 (10,847 followers, 2,457 following).
+// Public X profile counts checked on Dec 6, 2026.
 export const profile = {
   name: 'ileri 𖣂',
   handle: '@0xileri',
   bio: 'AI content creator on X. Clips, tool breakdowns, explainers, news reactions, threads and content campaigns for AI projects.',
   site: 'ileri.lol',
-  followers: '11K',
-  following: '2.4K',
+  followers: '11,117',
+  following: '2,391',
 }
 
 export const whoToFollow = [

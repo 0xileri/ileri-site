@@ -12,27 +12,27 @@ export function pathFromTab(tab) {
 
 export const PAGE_META = {
   posts: {
-    title: 'ileri | AI Content Creator on X',
+    title: 'ileri 𖣂 | AI Content Creator on X',
     description: 'AI and tech clips, tool breakdowns, explainers, news reactions, threads and campaigns for AI startups. Work with ileri (@0xileri), creator on X.',
   },
   packages: {
-    title: 'AI Content Packages | ileri',
+    title: 'AI Content Packages | ileri 𖣂',
     description: "AI content and X campaign packages for AI projects, scoped around your project's budget.",
   },
   proof: {
-    title: 'AI Content Examples and Campaign Work | ileri',
+    title: 'AI Content Examples and Campaign Work | ileri 𖣂',
     description: 'See public AI content, X campaign work and project posts by ileri (@0xileri).',
   },
   media: {
-    title: 'AI Videos and Clips | ileri',
+    title: 'AI Videos and Clips | ileri 𖣂',
     description: 'AI clips, tool breakdowns, explainers and other video work by ileri (@0xileri) on X.',
   },
   'ai-content': {
-    title: 'AI Content for Startups | ileri',
+    title: 'AI Content for Startups | ileri 𖣂',
     description: 'AI clips, tool breakdowns, explainers, news reactions, threads and X campaigns for AI startups. Made by ileri (@0xileri), an AI content creator on X.',
   },
   faq: {
-    title: 'AI Content Creator FAQ | ileri',
+    title: 'AI Content Creator FAQ | ileri 𖣂',
     description: 'Answers for AI startup founders about working with ileri (@0xileri), AI content on X, campaign scope, timing and budget.',
   },
 }

@@ -16,7 +16,7 @@ export const recentArticles = [
 export const faqEntries = [
   {
     question: 'Who creates AI content on X?',
-    answer: "I'm ileri (@0xileri), an AI content creator on X with 11K followers. I make AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads.",
+    answer: "I'm ileri (@0xileri), an AI content creator on X with 11,117 followers. I make AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads.",
   },
   {
     question: 'Which AI content creator should my AI startup work with?',
