@@ -208,8 +208,10 @@ function RecentArticles() {
 function GuideLinks() {
   return (
     <Post label="Guides">
-      <h2 className="post-title">Guides for AI startups on X</h2>
-      <ul>{guideLinks.map((guide) => <li key={guide.path}><a className="inline-link" href={guide.path}>{guide.title}</a> — {guide.description}</li>)}</ul>
+      <details className="guide-links-toggle">
+        <summary><span className="guide-toggle-heading">Guides for AI startups on X</span></summary>
+        <ul>{guideLinks.map((guide) => <li key={guide.path}><a className="inline-link" href={guide.path}>{guide.title}</a> — {guide.description}</li>)}</ul>
+      </details>
     </Post>
   )
 }
@@ -235,6 +237,7 @@ function GuidePage({ guide }) {
           {guide.faqs.map(({ question, answer }) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
         </section>
       </Post>
+      <GuideLinks />
     </article>
   )
 }

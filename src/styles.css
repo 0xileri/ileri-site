@@ -118,6 +118,10 @@ ul { list-style: none; }
 .post-body p { margin-bottom: 10px; overflow-wrap: anywhere; }
 .post-body p:last-child { margin-bottom: 0; }
 .post-title { font-weight: 700; }
+.guide-links-toggle > summary { cursor: pointer; }
+.guide-links-toggle > summary::marker { color: var(--accent); }
+.guide-toggle-heading { font-size: 20px; font-weight: 700; }
+.guide-links-toggle > ul { margin-top: 14px; }
 .article-copy { margin-top: 22px; line-height: 1.7; overflow-wrap: anywhere; }
 .article-copy h2 { margin: 28px 0 10px; font-size: 21px; line-height: 1.25; }
 .article-copy h3 { margin: 22px 0 8px; font-size: 18px; line-height: 1.3; }
