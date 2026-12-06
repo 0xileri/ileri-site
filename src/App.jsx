@@ -166,6 +166,7 @@ function Pinned() {
     <Post id="offer" pinned>
       <p>I'm an AI content creator on X with 11K followers.</p>
       <p>I make AI and tech clips, tool breakdowns, explainers, news reactions and threads. I also run content campaigns that put AI projects and startups in front of an audience on X.</p>
+      <p>I'm also a builder. I've built and shipped projects through several hackathons, including LEAPSY's $3,000 OKX hackathon win. The Proof section also lists 1st place in the LaunchMyNFT creator campaign. I can use, test and build with AI tools, not just talk about them.</p>
       <p>For AI startup founders and marketing leads who need clear content for a product, launch or campaign.</p>
       <div className="btn-row">
         <a className="btn btn-accent" href="/ai-content">AI content for startups</a>
@@ -233,6 +234,7 @@ function AIContentServicePage() {
       <Post label="AI content for startups">
         <h2 className="post-title">AI content for projects that want to reach people on X.</h2>
         <p>I'm ileri (@0xileri), an AI content creator on X with 11K followers. I make clips, tool breakdowns, explainers, news reactions and threads, and run content campaigns for AI projects and startups.</p>
+        <p>I'm also a builder. I've built and shipped projects through several hackathons, including LEAPSY's $3,000 OKX hackathon win. My Proof section also lists 1st place in the LaunchMyNFT creator campaign. I can use, test and build with AI tools, not just talk about them.</p>
         <a className="inline-link" href={AI_EXAMPLE_VIDEO_URL} {...ext}>Watch an example video on X <I.Ext /></a>
       </Post>
       <AIContentDetails />

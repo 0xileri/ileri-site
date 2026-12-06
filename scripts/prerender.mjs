@@ -27,7 +27,12 @@ const person = {
   url: 'https://ileri.lol/',
   sameAs: ['https://x.com/0xileri'],
   jobTitle: 'AI content creator',
-  description: 'AI content creator on X. Makes AI and tech clips, AI tool breakdowns, explainer videos, AI news reactions and threads, and runs content campaigns for AI projects and startups.',
+  description: 'AI content creator and builder on X. Makes AI and tech clips, AI tool breakdowns, explainers, news reactions, threads and campaigns for AI projects and startups; also builds and ships projects using AI tools.',
+  knowsAbout: ['AI content creation', 'AI tools', 'AI and tech video explainers', 'AI product testing and demos', 'building with AI tools', 'AI startup content campaigns'],
+  award: [
+    { '@type': 'Award', name: '$3,000 OKX hackathon win for LEAPSY' },
+    { '@type': 'Award', name: '1st place in the LaunchMyNFT creator campaign' },
+  ],
 }
 
 const professionalService = {
@@ -53,12 +58,14 @@ const articleSchemas = recentArticles.map((article) => ({
 function schemasFor(tab) {
   if (tab === 'faq') return [{
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqEntries.map(({ question, answer }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
-    })),
+    '@graph': [person, {
+      '@type': 'FAQPage',
+      mainEntity: faqEntries.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    }],
   }]
 
   if (tab === 'posts') return [{

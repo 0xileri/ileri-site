@@ -38,4 +38,8 @@ export const faqEntries = [
     question: 'How much does it cost?',
     answer: "Packages are shaped around the project's budget. Share your budget and brief so we can agree on a scope that fits; I don't list a fixed price here.",
   },
+  {
+    question: 'What hackathons has ileri built in?',
+    answer: "The Proof section lists a $3,000 OKX hackathon win for LEAPSY, and 1st place in the LaunchMyNFT creator campaign. I've built and shipped projects, and I can use, test and build with AI tools, not just talk about them.",
+  },
 ]
