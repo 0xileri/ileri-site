@@ -1,0 +1,174 @@
+{
+  "domain": "ileri.lol",
+  "homepage": {
+    "status": 200,
+    "final_url": "https://ileri.lol/",
+    "raw_html_text_chars": 12887,
+    "schema_types": [
+      "Article",
+      "Award",
+      "Person",
+      "ProfessionalService"
+    ],
+    "canonical": "https://ileri.lol/"
+  },
+  "robots_txt": {
+    "status": 200,
+    "paths_checked": [
+      "/",
+      "/blog/",
+      "/docs/",
+      "/packages/"
+    ],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 200,
+      "challenged": false
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 200,
+    "present": true,
+    "lines": 24
+  },
+  "pricing_page": {
+    "url": "https://ileri.lol/packages/",
+    "status": 200,
+    "raw_html_text_chars": 6536,
+    "prices_in_raw_html": [
+      "$3,000"
+    ]
+  },
+  "sitemap": {
+    "sitemaps_found": [
+      "https://ileri.lol/sitemap.xml"
+    ],
+    "fetch_errors": [],
+    "urls_counted": 9,
+    "urls_with_lastmod": 0,
+    "newest_lastmod": null,
+    "distinct_lastmod_dates": 0,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://ileri.lol/",
+      "status": 200,
+      "text_chars": 12887,
+      "canonical": "https://ileri.lol/",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/packages/",
+      "status": 200,
+      "text_chars": 6536,
+      "canonical": "https://ileri.lol/packages/",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/articles/",
+      "status": 200,
+      "text_chars": 1686,
+      "canonical": "https://ileri.lol/articles/",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/articles/ai-explainer-video-tutorial",
+      "status": 200,
+      "text_chars": 8009,
+      "canonical": "https://ileri.lol/articles/ai-explainer-video-tutorial",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/articles/3d-animated-videos-ai-blender",
+      "status": 200,
+      "text_chars": 6921,
+      "canonical": "https://ileri.lol/articles/3d-animated-videos-ai-blender",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/faq",
+      "status": 200,
+      "text_chars": 4758,
+      "canonical": "https://ileri.lol/faq",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/proof/",
+      "status": 200,
+      "text_chars": 11975,
+      "canonical": "https://ileri.lol/proof/",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/media/",
+      "status": 200,
+      "text_chars": 2896,
+      "canonical": "https://ileri.lol/media/",
+      "noindex": false
+    },
+    {
+      "url": "https://ileri.lol/ai-content",
+      "status": 200,
+      "text_chars": 4470,
+      "canonical": "https://ileri.lol/ai-content",
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "Sitemap has no last-modified dates."
+  ],
+  "could_not_fetch": []
+}
