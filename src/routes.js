@@ -1,22 +1,28 @@
 export const ARTICLE_TABS = ['articles', 'article-ai-explainer-video-tutorial', 'article-3d-animated-videos-ai-blender']
-export const PRERENDERED_TABS = ['posts', 'packages', 'proof', 'media', 'ai-content', 'faq', ...ARTICLE_TABS]
+export const GUIDE_TABS = ['guide-ai-demo-to-x-clips', 'guide-ai-tool-breakdowns', 'guide-brand-voice-on-x', 'compare-ai-content-tools-vs-creator']
+export const PRERENDERED_TABS = ['posts', 'packages', 'proof', 'media', 'ai-content', 'faq', ...ARTICLE_TABS, ...GUIDE_TABS]
+import { guides } from './guides.js'
 
 const ARTICLE_PATHS = {
   articles: '/articles/',
   'article-ai-explainer-video-tutorial': '/articles/ai-explainer-video-tutorial',
   'article-3d-animated-videos-ai-blender': '/articles/3d-animated-videos-ai-blender',
 }
+const GUIDE_PATHS = Object.fromEntries(guides.map(({ tab, path }) => [tab, path]))
 
 export function tabFromPath(pathname) {
   const normalized = pathname.replace(/\/+$/, '') || '/'
   const articleTab = Object.entries(ARTICLE_PATHS).find(([, route]) => route.replace(/\/+$/, '') === normalized)?.[0]
   if (articleTab) return articleTab
+  const guideTab = Object.entries(GUIDE_PATHS).find(([, route]) => route.replace(/\/+$/, '') === normalized)?.[0]
+  if (guideTab) return guideTab
   const segment = normalized.split('/').pop()
   return PRERENDERED_TABS.includes(segment) ? segment : 'posts'
 }
 
 export function pathFromTab(tab) {
   if (ARTICLE_PATHS[tab]) return ARTICLE_PATHS[tab]
+  if (GUIDE_PATHS[tab]) return GUIDE_PATHS[tab]
   if (tab === 'posts') return '/'
   return tab === 'ai-content' || tab === 'faq' ? `/${tab}` : `/${tab}/`
 }
@@ -58,6 +64,10 @@ export const PAGE_META = {
     title: 'How I Make 3D Animated Videos With AI and Blender | ileri',
     description: 'A practical walkthrough of making short 3D animated videos with AI-written Blender Python scripts, without a GPU.',
   },
+  'guide-ai-demo-to-x-clips': { title: 'Turn AI Product Demos Into X Clips | ileri', description: 'A practical workflow for selecting moments, writing hooks, captioning, formatting and publishing short X clips from AI product demos and longer content.' },
+  'guide-ai-tool-breakdowns': { title: 'How to Make AI Tool Breakdowns | ileri', description: 'A guide to explaining AI tools on X with a real task, a checked demonstration and a useful takeaway.' },
+  'guide-brand-voice-on-x': { title: 'Keep an Authentic Brand Voice on X | ileri', description: 'A practical system for keeping founder knowledge, approved claims and review in the X publishing workflow.' },
+  'compare-ai-content-tools-vs-creator': { title: 'AI Content Tools vs a Creator | ileri', description: 'Compare ileri, Buffer, Copy.ai, Writesonic and Jasper by role, strengths and tradeoffs for an AI startup publishing on X.' },
 }
 
 export function updatePageMeta(tab) {

@@ -45,6 +45,10 @@ const ROUTE_FILES = {
   '/articles': '/articles/index.html',
   '/articles/ai-explainer-video-tutorial': '/articles/ai-explainer-video-tutorial/index.html',
   '/articles/3d-animated-videos-ai-blender': '/articles/3d-animated-videos-ai-blender/index.html',
+  '/guides/ai-demo-to-x-clips': '/guides/ai-demo-to-x-clips/index.html',
+  '/guides/ai-tool-breakdowns': '/guides/ai-tool-breakdowns/index.html',
+  '/guides/brand-voice-on-x': '/guides/brand-voice-on-x/index.html',
+  '/compare/ai-content-tools-vs-creator': '/compare/ai-content-tools-vs-creator/index.html',
 }
 
 const server = http.createServer((req, res) => {

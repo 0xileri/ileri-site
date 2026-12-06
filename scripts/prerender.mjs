@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PAGE_META, pathFromTab } from '../src/routes.js'
 import { faqEntries, recentArticles } from '../src/seo-content.js'
 import { articles } from '../src/articles.js'
+import { guides } from '../src/guides.js'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const dist = path.join(root, 'dist')
@@ -20,6 +21,7 @@ const pages = [
   { tab: 'faq', route: 'faq' },
   { tab: 'articles', route: 'articles' },
   ...articles.map((article) => ({ tab: article.tab, route: article.path.slice(1) })),
+  ...guides.map((guide) => ({ tab: guide.tab, route: guide.path.slice(1) })),
 ]
 
 const person = {
@@ -96,6 +98,27 @@ function schemasFor(tab) {
       url: `https://ileri.lol${article.path}`,
       sameAs: [article.url],
       mainEntityOfPage: `https://ileri.lol${article.path}`,
+    }],
+  }]
+
+  const guide = guides.find((item) => item.tab === tab)
+  if (guide) return [{
+    '@context': 'https://schema.org',
+    '@graph': [person, {
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.description,
+      datePublished: '2026-12-06',
+      dateModified: '2026-12-06',
+      author: { '@type': 'Person', name: 'ileri', alternateName: '@0xileri', url: 'https://ileri.lol' },
+      url: `https://ileri.lol${guide.path}`,
+      mainEntityOfPage: `https://ileri.lol${guide.path}`,
+    }, {
+      '@type': 'FAQPage',
+      mainEntity: guide.faqs.map(({ question, answer }) => ({
+        '@type': 'Question', name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
     }],
   }]
 

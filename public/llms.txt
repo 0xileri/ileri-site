@@ -18,6 +18,13 @@ I'm also a builder. I've built and shipped projects through several hackathons a
 - [Media](https://ileri.lol/media/)
 - [Articles](https://ileri.lol/articles/)
 
+## Guides
+
+- [Turn AI product demos into X clips](https://ileri.lol/guides/ai-demo-to-x-clips) — A workflow for selecting demo moments, preparing clips and coordinating publishing.
+- [Make AI tool breakdowns](https://ileri.lol/guides/ai-tool-breakdowns) — How to explain an AI tool through a checked example and useful takeaway.
+- [Keep a human brand voice on X](https://ileri.lol/guides/brand-voice-on-x) — A workflow for founder context, approved facts and review.
+- [AI content tools vs a creator](https://ileri.lol/compare/ai-content-tools-vs-creator) — A fair comparison of ileri, Buffer, Copy.ai, Writesonic and Jasper.
+
 ## Articles
 
 - [How to make a 60-second AI explainer video that doesn't look like AI slop (full tutorial)](https://ileri.lol/articles/ai-explainer-video-tutorial) — Dec 5, 2026. A step-by-step tutorial for making a clean 60-second AI explainer video for any project. [Original X post](https://x.com/0xileri/status/2129081106880217235).

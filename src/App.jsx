@@ -12,6 +12,7 @@ import { useTheme, useMusic, THEME_LABELS, prefersReducedMotion, saveData } from
 import { pathFromTab, tabFromPath, updatePageMeta } from './routes.js'
 import { recentArticles, faqEntries } from './seo-content.js'
 import { articles } from './articles.js'
+import { guides, guideLinks } from './guides.js'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -204,6 +205,40 @@ function RecentArticles() {
   )
 }
 
+function GuideLinks() {
+  return (
+    <Post label="Guides">
+      <h2 className="post-title">Guides for AI startups on X</h2>
+      <ul>{guideLinks.map((guide) => <li key={guide.path}><a className="inline-link" href={guide.path}>{guide.title}</a> — {guide.description}</li>)}</ul>
+    </Post>
+  )
+}
+
+function GuidePage({ guide }) {
+  return (
+    <article className="full-article">
+      <Post label="Guide">
+        <h1 className="post-title">{guide.title}</h1>
+        <p>{guide.directAnswer}</p>
+        <p><time dateTime="2026-12-06">Updated Dec 2026</time></p>
+        <div className="article-copy" dangerouslySetInnerHTML={{ __html: guide.bodyHtml }} />
+        <section aria-label="Related pages">
+          <h2>Related pages</h2>
+          <ul>
+            <li><a className="inline-link" href="/articles/ai-explainer-video-tutorial">60-second AI explainer video tutorial</a></li>
+            <li><a className="inline-link" href="/articles/3d-animated-videos-ai-blender">AI and Blender video article</a></li>
+            <li><a className="inline-link" href="/ai-content">AI content for startups</a></li>
+          </ul>
+        </section>
+        <section aria-label="Frequently asked questions">
+          <h2>Frequently asked questions</h2>
+          {guide.faqs.map(({ question, answer }) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
+        </section>
+      </Post>
+    </article>
+  )
+}
+
 function ArticlesIndex() {
   const displayDate = (value) => new Intl.DateTimeFormat('en-US', {
     month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
@@ -311,6 +346,7 @@ function FAQPage() {
           <a className="btn btn-outline" href={TG_URL} {...ext}><I.Send size={16} /> Telegram</a>
         </div>
       </Post>
+      <GuideLinks />
     </>
   )
 }
@@ -999,6 +1035,7 @@ export default function App({ initialTab = 'posts' }) {
             <Pinned />
             <AIContentDetails />
             <RecentArticles />
+            <GuideLinks />
             <VideoPost v={lead} />
             <HighlightsBlock />
             <ProofBlock />
@@ -1020,6 +1057,7 @@ export default function App({ initialTab = 'posts' }) {
           {tab === 'faq' && <FAQPage />}
           {tab === 'articles' && <ArticlesIndex />}
           {articles.some((article) => article.tab === tab) && <ArticlePage article={articles.find((article) => article.tab === tab)} />}
+          {guides.some((guide) => guide.tab === tab) && <GuidePage guide={guides.find((guide) => guide.tab === tab)} />}
           {tab === 'packages' && <><PackagesBlock /><ServicesThread /><HowThread /><ContactBlock /></>}
           {tab === 'proof' && <><ProofBlock full /><ShippedBlock /><ContactBlock /></>}
           {tab === 'media' && <>{videos.map((v) => <VideoPost key={v.id} v={v} />)}<ArticlePost /><MediaGrid /></>}
