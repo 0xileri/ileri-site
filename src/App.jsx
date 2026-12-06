@@ -9,7 +9,7 @@ import Background from './Background.jsx'
 import XEmbed from './XEmbed.jsx'
 import { postIdFrom, mediaThumb, getPost } from './posts-lib.js'
 import { useTheme, useMusic, THEME_LABELS, prefersReducedMotion, saveData } from './hooks.js'
-import { pathFromTab, tabFromPath, updatePageMeta } from './routes.js'
+import { GUIDE_TABS, pathFromTab, tabFromPath, updatePageMeta } from './routes.js'
 import { recentArticles, faqEntries } from './seo-content.js'
 import { articles } from './articles.js'
 import { guides, guideLinks } from './guides.js'
@@ -809,6 +809,7 @@ function MediaGrid() {
 
 function ProfileHeader({ tab, setTab }) {
   const refs = useRef([])
+  const ProfileNameTag = GUIDE_TABS.includes(tab) ? 'p' : 'h1'
   const onKey = (e, i) => {
     let n = null
     if (e.key === 'ArrowRight') n = (i + 1) % TABS.length
@@ -834,7 +835,7 @@ function ProfileHeader({ tab, setTab }) {
             <a className="btn btn-accent" href={DM_URL} {...ext}>DM me</a>
           </div>
         </div>
-        <h1>{profile.name}</h1>
+        <ProfileNameTag className={GUIDE_TABS.includes(tab) ? 'profile-name' : undefined}>{profile.name}</ProfileNameTag>
         <p className="profile-tagline">AI content creator on X</p>
         <p className="dim">{profile.handle}</p>
         <p className="bio">{profile.bio}</p>
